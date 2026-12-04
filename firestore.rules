@@ -1,8 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
+ match /databases/{database]/documents {
   function signedIn(){ return request.auth != null; }
-  function owner(){ return signedIn() && request.auth.token.email == "OWNER_EMAIL_TO_SET"; }
+  function owner(){ return signedIn() && request.auth.uid == "AgWvOyZRR2hPGriL22ufEFYxWX92"; }
   match /products/{id} {
    allow read: if resource.data.active == true || owner();
    allow create, update, delete: if owner();
