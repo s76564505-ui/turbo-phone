@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Fail closed until the shop owner's Firebase Auth UID is configured.
+    function isShopOwner() {
+      return request.auth != null
+        && request.auth.uid == "REPLACE_WITH_SHOP_OWNER_FIREBASE_AUTH_UID";
+    }
+    match /{document=**} {
+      allow read, write: if isShopOwner();
+    }
+  }
+}
