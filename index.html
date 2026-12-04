@@ -1,52 +1,33 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b35">
-  <meta name="description" content="Turbo Phone - متجر الهواتف والإكسسوارات">
-  <title>تربو فون | Turbo Phone</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <style>
-    :root{color-scheme:dark;--navy:#101b35;--blue:#2878ff;--panel:#182541;--muted:#aab6cc}
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:#0b1222;color:#f5f7fb}
-    header{background:var(--navy);padding:18px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #2a3c60}
-    .brand{font-size:1.35rem;font-weight:800}.brand span{color:#65a0ff}
-    .tag{color:var(--muted);font-size:.9rem}main{max-width:1100px;margin:auto;padding:26px 18px}
-    .hero{background:linear-gradient(120deg,#17294c,#123d79);padding:28px;border-radius:20px;margin-bottom:22px}
-    h1{margin:0 0 10px;font-size:clamp(1.5rem,4vw,2.3rem)}p{line-height:1.8}
-    .tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-    input,select{background:#182541;color:white;border:1px solid #344969;border-radius:12px;padding:12px;font:inherit;min-width:0}
-    input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-    .card{background:var(--panel);border:1px solid #2a3c60;border-radius:16px;padding:17px}
-    .picture{height:130px;border-radius:12px;background:#22385e;display:grid;place-items:center;font-size:2.7rem;margin-bottom:12px}
-    .price{font-weight:800;color:#83b4ff}.muted{color:var(--muted)}button{background:var(--blue);border:0;border-radius:11px;padding:11px 16px;color:white;font:inherit;font-weight:700;cursor:pointer}
-    footer{text-align:center;color:var(--muted);padding:30px 15px}
-  </style>
-</head>
-<body>
-<header><div><div class="brand">TURBO <span>PHONE</span></div><div class="tag">تربو فون — عالم الموبايلات والإكسسوارات</div></div><div class="tag">متجر إلكتروني</div></header>
-<main>
-  <section class="hero"><h1>كل اللي محتاجه لموبايلك في مكان واحد</h1><p>موبايلات جديدة ومستعملة، تابلت، ساعات ذكية وإكسسوارات. تصفّح المنتجات وتواصل مع المتجر للاستفسار عن السعر والتوفر.</p></section>
-  <div class="tools"><input id="search" type="search" placeholder="ابحث عن منتج..."><select id="category"><option value="all">كل الأقسام</option><option value="phones">موبايلات</option><option value="tablets">تابلت</option><option value="accessories">إكسسوارات</option><option value="watches">ساعات ذكية</option></select></div>
-  <section class="grid" id="products" aria-live="polite"></section>
-  <p class="muted">المنتجات المعروضة حاليًا أمثلة تجريبية، وسيتم ربطها بمخزون المتجر ولوحة الإدارة في المرحلة التالية.</p>
-</main>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b35"><meta name="description" content="متجر تربو فون"><link rel="manifest" href="./manifest.webmanifest"><title>تربو فون | Turbo Phone</title>
+<style>
+:root{color-scheme:dark;--bg:#091326;--panel:#142440;--line:#2d4264;--blue:#2878ff;--muted:#aab6cc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font-family:system-ui,Tahoma,Arial}header{padding:18px 5vw;background:#101b35;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;font-size:1.4rem}.brand span{color:#77adff}main{max-width:1100px;margin:auto;padding:24px 16px}.hero{padding:25px;border-radius:18px;background:linear-gradient(120deg,#1a3157,#11417f);margin-bottom:18px}.hero h1{margin:0 0 8px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select,textarea{background:#0c1930;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;min-width:0}input,select{flex:1}button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font:inherit;font-weight:700;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.pic{height:125px;display:grid;place-items:center;background:#20395f;border-radius:11px;font-size:3rem;margin-bottom:12px}.price{color:#8ebaff;font-weight:800}.muted,small{color:var(--muted)}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.form{display:grid;gap:10px}.form input,.form textarea,.form select{width:100%}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}footer{text-align:center;color:var(--muted);padding:25px}
+</style></head><body>
+<header><div><div class="brand">TURBO <span>PHONE</span></div><small>تربو فون — موبايلات وإكسسوارات</small></div><button id="myOrders">طلباتي</button></header>
+<main><section class="hero"><h1>كل احتياجات موبايلك في مكان واحد</h1><p>موبايلات جديدة ومستعملة، تابلت، ساعات ذكية وإكسسوارات. اطلب المنتج وحدد الاستلام أو التوصيل.</p></section>
+<div class="tools"><input id="search" type="search" placeholder="ابحث عن منتج"><select id="category"><option value="">كل الأقسام</option><option>موبايلات</option><option>تابلت</option><option>إكسسوارات</option><option>ساعات ذكية</option><option>أخرى</option></select><select id="condition"><option value="">جديد ومستعمل</option><option>جديد</option><option>مستعمل</option></select></div>
+<div id="notice" class="panel">جاري تحميل المنتجات...</div><section class="grid" id="products"></section></main>
+<div class="modal" id="orderModal"><div class="modalbox"><div class="row"><h2 id="chosenName">طلب المنتج</h2><button type="button" class="close secondary">إغلاق</button></div><form id="orderForm" class="form"><input name="customerName" placeholder="اسمك" required maxlength="80"><input name="phone" type="tel" placeholder="رقم الموبايل" required maxlength="20"><select name="fulfillment"><option value="pickup">استلام من المحل</option><option value="delivery">توصيل</option></select><textarea name="address" placeholder="عنوان التوصيل (يُملأ عند اختيار التوصيل)" maxlength="300"></textarea><textarea name="notes" placeholder="ملاحظات إضافية" maxlength="500"></textarea><button type="submit">تأكيد إرسال الطلب</button><small id="orderMsg"></small></form></div></div>
+<div class="modal" id="ordersModal"><div class="modalbox"><div class="row"><h2>طلباتي على هذا الجهاز</h2><button type="button" class="close secondary">إغلاق</button></div><div id="myOrdersList">جاري التحميل...</div></div></div>
 <footer>© <span id="year"></span> Turbo Phone</footer>
-<script>
-const items=[
- {name:"موبايل جديد",category:"phones",condition:"جديد",icon:"📱"},
- {name:"موبايل مستعمل",category:"phones",condition:"مستعمل",icon:"📲"},
- {name:"تابلت",category:"tablets",condition:"جديد أو مستعمل",icon:"▣"},
- {name:"إكسسوارات موبايل",category:"accessories",condition:"متنوع",icon:"🎧"},
- {name:"ساعة ذكية",category:"watches",condition:"جديد",icon:"⌚"}
-];
-const root=document.getElementById("products");
-function render(){const q=document.getElementById("search").value.trim().toLowerCase(),c=document.getElementById("category").value;
- const found=items.filter(x=>(c==="all"||x.category===c)&&x.name.toLowerCase().includes(q));
- root.innerHTML=found.length?found.map(x=>'<article class="card"><div class="picture">'+x.icon+'</div><h3>'+x.name+'</h3><p class="muted">الحالة: '+x.condition+'</p><p class="muted">السعر والتفاصيل عند تأكيد توفر المنتج</p></article>').join(""):'<p class="muted">لا توجد نتائج مطابقة.</p>';
-}
-document.getElementById("search").addEventListener("input",render);document.getElementById("category").addEventListener("change",render);document.getElementById("year").textContent=new Date().getFullYear();render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,query,where,orderBy,onSnapshot,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const notice=document.querySelector("#notice"),root=document.querySelector("#products");let db,auth,uid="",all=[],selected=null;
+const money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";
+function fail(msg){notice.textContent=msg}
+try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);await signInAnonymously(auth);onAuthStateChanged(auth,u=>{if(u)uid=u.uid});}
+catch(e){fail("المتجر يحتاج إعداد Firebase قبل استقبال الطلبات. راجع ملف الإعدادات مع مسؤول الموقع.");console.error(e)}
+function render(){const q=document.querySelector("#search").value.trim().toLowerCase(),c=document.querySelector("#category").value,k=document.querySelector("#condition").value;const found=all.filter(p=>(!q||String(p.name).toLowerCase().includes(q))&&(!c||p.category===c)&&(!k||p.condition===k));root.innerHTML="";if(!found.length){root.innerHTML='<div class="panel">لا توجد منتجات مطابقة حاليًا.</div>';return}for(const p of found){const el=document.createElement("article");el.className="card";const pic=document.createElement("div");pic.className="pic";pic.textContent="📱";const name=document.createElement("h3");name.textContent=p.name;const detail=document.createElement("p");detail.className="muted";detail.textContent=(p.category||"")+ " • "+(p.condition||"");const price=document.createElement("p");price.className="price";price.textContent=money(p.price);const desc=document.createElement("p");desc.textContent=p.description||"";const btn=document.createElement("button");btn.textContent="اطلب المنتج";btn.disabled=(Number(p.stock||0)<=0);btn.textContent=btn.disabled?"غير متاح":"اطلب المنتج";btn.onclick=()=>openOrder(p);el.append(pic,name,detail,price,desc,btn);root.append(el)}}
+function openOrder(p){selected=p;document.querySelector("#chosenName").textContent="طلب: "+p.name;document.querySelector("#orderMsg").textContent="";document.querySelector("#orderModal").classList.add("show")}
+document.querySelectorAll(".close").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("show"));
+document.querySelector("#fulfillment");
+document.querySelector("#orderForm").elements.fulfillment.addEventListener("change",e=>{const a=document.querySelector('[name="address"]');a.required=e.target.value==="delivery";a.placeholder=a.required?"عنوان التوصيل مطلوب":"عنوان التوصيل (يُملأ عند اختيار التوصيل)"});
+document.querySelector("#orderForm").addEventListener("submit",async e=>{e.preventDefault();if(!db||!uid||!selected)return;const f=e.currentTarget,m=document.querySelector("#orderMsg"),d=Object.fromEntries(new FormData(f));if(d.fulfillment==="delivery"&&!d.address.trim()){m.textContent="اكتب عنوان التوصيل";return}try{await addDoc(collection(db,"orders"),{customerUid:uid,customerName:d.customerName.trim(),phone:d.phone.trim(),fulfillment:d.fulfillment,address:d.fulfillment==="delivery"?d.address.trim():"",notes:d.notes.trim(),productId:selected.id,productName:selected.name,unitPrice:Number(selected.price),quantity:1,status:"new",createdAt:serverTimestamp()});m.textContent="تم إرسال طلبك بنجاح. احتفظ بهذا الجهاز لمتابعة الطلب من زر طلباتي.";f.reset();document.querySelector("#orderModal").classList.remove("show")}catch(err){m.textContent="تعذر إرسال الطلب. حاول لاحقًا.";console.error(err)}});
+document.querySelector("#myOrders").onclick=()=>{document.querySelector("#ordersModal").classList.add("show");const box=document.querySelector("#myOrdersList");if(!uid){box.textContent="انتظر لحظة ثم حاول مرة أخرى";return}onSnapshot(query(collection(db,"orders"),where("customerUid","==",uid),orderBy("createdAt","desc")),snap=>{box.innerHTML="";if(snap.empty){box.textContent="لا توجد طلبات محفوظة على هذا الجهاز.";return}snap.forEach(doc=>{const x=doc.data(),el=document.createElement("div");el.className="card";const h=document.createElement("b");h.textContent=x.productName;const p=document.createElement("p");p.textContent="الحالة: "+({new:"طلب جديد",confirmed:"تم التأكيد",ready:"جاهز للاستلام",delivering:"في الطريق",completed:"مكتمل",cancelled:"ملغي"}[x.status]||x.status);const v=document.createElement("p");v.textContent=money(x.unitPrice);el.append(h,p,v);box.append(el)})},err=>{box.textContent="تعذر تحميل الطلبات."})};
+["search","category","condition"].forEach(id=>document.getElementById(id).addEventListener("input",render));document.querySelector("#year").textContent=new Date().getFullYear();
+if(db)onSnapshot(query(collection(db,"products"),where("active","==",true),orderBy("name")),snap=>{all=snap.docs.map(d=>({id:d.id,...d.data()}));notice.textContent=all.length?"المنتجات المتاحة حاليًا":"لا توجد منتجات منشورة حتى الآن.";render()},e=>fail("تعذر تحميل المنتجات. راجع إعدادات قاعدة البيانات."));
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
