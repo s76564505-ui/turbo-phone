@@ -15,7 +15,7 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import {firebaseConfig} from "./firebase-config.js";
+import {firebaseConfig} from "./firebase-config.js?v=20261220fix1";
 const OWNER_UID="AgWvOyZRR2hPGriL22ufEFYxWX92";
 const $=s=>document.querySelector(s),money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";let db,auth,products=[],orders=[],sales=[],expenses=[];
 try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app)}catch(e){$("#loginMsg").textContent="ملف Firebase غير مضبوط بعد."}
