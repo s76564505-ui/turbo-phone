@@ -31,6 +31,18 @@ service cloud.firestore {
    allow read: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid);
    allow update, delete: if owner();
   }
+  match /repairRequests/{id} {
+   allow create: if signedIn() && request.resource.data.customerUid == request.auth.uid
+    && request.resource.data.keys().hasOnly(['customerUid','customerName','phone','deviceModel','repairType','problem','status','estimatedCost','ownerNote','createdAt'])
+    && request.resource.data.customerName is string && request.resource.data.customerName.size() > 0
+    && request.resource.data.phone is string && request.resource.data.phone.size() > 0
+    && request.resource.data.deviceModel is string && request.resource.data.deviceModel.size() > 0
+    && request.resource.data.repairType is string && request.resource.data.repairType.size() > 0
+    && request.resource.data.problem is string && request.resource.data.problem.size() > 0
+    && request.resource.data.status == 'new' && request.resource.data.estimatedCost == null && request.resource.data.ownerNote == '';
+   allow read: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid);
+   allow update, delete: if owner();
+  }
   match /sales/{id} { allow read, write: if owner(); }
   match /expenses/{id} { allow read, write: if owner(); }
   match /{document=**} { allow read, write: if false; }
