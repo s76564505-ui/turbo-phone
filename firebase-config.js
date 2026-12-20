@@ -1,6 +1,6 @@
 // إعدادات تطبيق Turbo Phone Web من Firebase Console.
 export const firebaseConfig = {
-  apiKey: "AIzaSyBDtWYlMxwbCbn4eK_f-R4v3dTK1jexS8k",
+  apiKey: "AIzaSyBDtWYlMxwbCbn4eK_f-R4v3dIKljexS8k",
   authDomain: "turbo-phone-569d4.firebaseapp.com",
   projectId: "turbo-phone-569d4",
   storageBucket: "turbo-phone-569d4.firebasestorage.app",
