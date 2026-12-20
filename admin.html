@@ -18,7 +18,7 @@ import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,
 import {firebaseConfig} from "./firebase-config.js?v=20261220fix1";
 const OWNER_UID="AgWvOyZRR2hPGriL22ufEFYxWX92";
 const $=s=>document.querySelector(s),money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";let db,auth,products=[],orders=[],sales=[],expenses=[];
-try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app)}catch(e){$("#loginMsg").textContent="ملف Firebase غير مضبوط بعد."}
+try{const app=initializeApp(firebaseConfig,"TurboPhoneAdmin");auth=getAuth(app);db=getFirestore(app)}catch(e){$("#loginMsg").textContent="ملف Firebase غير مضبوط بعد."}
 if(auth) onAuthStateChanged(auth,async u=>{
  if(u && u.uid===OWNER_UID){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");listen()}
  else{$("#login").classList.remove("hidden");$("#app").classList.add("hidden");if(u){$("#loginMsg").textContent="هذا الحساب غير مصرح له بدخول الإدارة.";await signOut(auth)}}
