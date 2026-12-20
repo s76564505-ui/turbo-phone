@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owner() {
+      return request.auth != null && request.auth.uid == "AgWvOyZRR2hPGriL22ufEFYxWX92";
+    }
+    match /products/{ownerUid}/{fileName} {
+      allow read: if true;
+      allow write: if owner() && ownerUid == request.auth.uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}
