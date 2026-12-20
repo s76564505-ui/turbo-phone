@@ -41,7 +41,8 @@ service cloud.firestore {
     && request.resource.data.problem is string && request.resource.data.problem.size() > 0
     && request.resource.data.status == 'new' && request.resource.data.estimatedCost == null && request.resource.data.ownerNote == '';
    allow read: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid);
-   allow update, delete: if owner();
+   allow update: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid && resource.data.status == 'quoted' && request.resource.data.status in ['approved','cancelled'] && request.resource.data.customerDecisionAt == request.time && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','customerDecisionAt']));
+   allow delete: if owner();
   }
   match /sales/{id} { allow read, write: if owner(); }
   match /expenses/{id} { allow read, write: if owner(); }
