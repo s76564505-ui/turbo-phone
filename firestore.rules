@@ -17,7 +17,14 @@ service cloud.firestore {
     && request.resource.data.customerName.size() > 0
     && request.resource.data.phone is string
     && request.resource.data.phone.size() > 0
-    && request.resource.data.fulfillment in ['pickup','delivery'];
+    && request.resource.data.fulfillment in ['pickup','delivery']
+    && request.resource.data.address is string
+    && (request.resource.data.fulfillment == 'pickup' || request.resource.data.address.size() > 0)
+    && exists(/databases/$(database)/documents/products/$(request.resource.data.productId))
+    && get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.active == true
+    && get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.stock >= 1
+    && request.resource.data.unitPrice == get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.price
+    && request.resource.data.productName == get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.name;
    allow read: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid);
    allow update, delete: if owner();
   }
