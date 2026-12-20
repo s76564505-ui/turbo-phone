@@ -21,6 +21,16 @@ service cloud.firestore {
    allow read: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid);
    allow update, delete: if owner();
   }
+  match /inquiries/{id} {
+   allow create: if signedIn() && request.resource.data.customerUid == request.auth.uid
+    && request.resource.data.keys().hasOnly(['customerUid','customerName','phone','question','answer','status','createdAt'])
+    && request.resource.data.customerName is string && request.resource.data.customerName.size() > 0
+    && request.resource.data.phone is string && request.resource.data.phone.size() > 0
+    && request.resource.data.question is string && request.resource.data.question.size() > 0
+    && request.resource.data.answer == '' && request.resource.data.status == 'new';
+   allow read: if owner() || (signedIn() && resource.data.customerUid == request.auth.uid);
+   allow update, delete: if owner();
+  }
   match /sales/{id} { allow read, write: if owner(); }
   match /expenses/{id} { allow read, write: if owner(); }
   match /{document=**} { allow read, write: if false; }
