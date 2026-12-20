@@ -14,7 +14,7 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,query,where,onSnapshot,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import {firebaseConfig} from "./firebase-config.js";
+import {firebaseConfig} from "./firebase-config.js?v=20261220fix1";
 const notice=document.querySelector("#notice"),root=document.querySelector("#products");let db,auth,uid="",all=[],selected=null;
 const money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";
 function fail(msg){notice.textContent=msg}
