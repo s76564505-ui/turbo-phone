@@ -14,11 +14,11 @@
 ## إعداد إلزامي قبل التشغيل
 هذا المستودع يحتوي الآن على كود التطبيق المتصل بـ Firebase، لكنه **لن يعمل على بيانات فعلية قبل إعداد مشروع Firebase ونشر قواعد Firestore**.
 
-1. أنشئ مشروع Firebase باسم Turbo Phone في حساب المالك الحالي.
+1. استخدم مشروع Firebase المرتبط بالتطبيق (`turbo-phone-569d4`) أو انقل المشروع لحساب المالك ثم حدّث إعدادات `firebase-config.js`.
 2. أضف Web App وانسخ إعدادات Firebase العامة إلى `firebase-config.js` بدل القيم التي تبدأ بـ `PASTE_`.
 3. فعّل Authentication: Email/Password وAnonymous.
 4. أنشئ حساب صاحب المحل في Authentication.
-5. في `firestore.rules` استبدل `OWNER_EMAIL_TO_SET` ببريد حساب المالك نفسه.
+5. تأكد أن قيمة `OWNER_UID` في `admin.html` تطابق UID لحساب صاحب المحل، وأن UID نفسه مستخدم في دالة `owner()` داخل `firestore.rules`.
 6. انشر محتوى `firestore.rules` في Firestore Rules.
 7. أنشئ قاعدة بيانات Firestore.
 8. فعّل GitHub Pages من إعدادات المستودع لاستخراج رابط الموقع.
